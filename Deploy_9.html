@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Prediction</title>
+  <style>
+    /* General Body and Layout */
+    body {
+        background: linear-gradient(to right, #e0f7fa, #fce4ec);
+        font-family: 'Segoe UI', sans-serif;
+        padding: 20px;
+    }
+
+    .container {
+        background-color: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        max-width: 700px;
+        margin: auto;
+    }
+
+    /* Branding */
+    .brand .logo h1 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #1976d2; /* Blue */
+        font-weight: 700;
+    }
+
+    .brand .logo h1 .name {
+        color: #0288d1;
+    }
+
+    .brand .logo h1 .name span {
+        display: inline-block;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    /* Form Styling */
+    .formWrapper {
+        background: rgba(255, 255, 255, 0.9); /* Lighter background for the form */
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .form h2 {
+        text-align: center;
+        color: #1976d2; /* Dark blue */
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .inputWrapper {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .inputWrapper input {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        background-color: #f3faff;
+        color: #333;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+    .inputWrapper input:focus {
+        background-color: #d0e7f5;
+        border-color: #0288d1;
+        color: #004f77;
+    }
+
+    .inputWrapper label {
+        position: absolute;
+        top: -10px;
+        left: 10px;
+        font-size: 12px;
+        color: #0288d1;
+        transition: all 0.3s;
+        background-color: #f3faff;
+        padding: 0 5px;
+    }
+
+    .inputWrapper input:focus + label,
+    .inputWrapper input:valid + label {
+        top: -20px;
+        left: 10px;
+        font-size: 10px;
+    }
+
+    /* Buttons */
+    button {
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .btn-info {
+        background-color: #0288d1;
+        border-color: #0288d1;
+        color: white;
+    }
+
+    .btn-info:hover {
+        background-color: #0277bd;
+    }
+
+    .btn.submit-btn {
+        background-color: #43a047;
+        border-color: #43a047;
+        color: white;
+    }
+
+    .btn.submit-btn:hover {
+        background-color: #388e3c;
+    }
+
+    /* Additional Links */
+    #login {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-size: 16px;
+    }
+
+    #login a {
+        color: #0288d1;
+        text-decoration: none;
+        margin: 0 10px;
+        transition: color 0.3s;
+    }
+
+    #login a:hover {
+        color: #0277bd;
+    }
+
+    /* Location Display */
+    #locationDisplay {
+        font-size: 18px;
+        margin-top: 15px;
+        text-align: center;
+        color: #0288d1;
+        font-weight: bold;
+    }
+
+    /* Image Styling */
+    .text-center img {
+        margin-top: 30px;
+        max-height: 300px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body id="signup">
+  <main class="container">
+    <div class="brand">
+      <div class="logo">
+        <h1><span class="name"><span>solar</span><span>Prediction</span></span></h1>
+      </div>
+    </div>
+    <div class="formWrapper">
+      <div class="form">
+        <h2>Solar Prediction</h2>
+
+        <!-- REQUEST WEATHER BUTTON -->
+        <button type="button" class="btn-info" onclick="fetchWeatherData()">Request Weather Data</button>
+
+        <!-- FORM -->
+        <form id="form" action="{% url 'solar_Model' %}" method="post">
+          {% csrf_token %}
+          <div class="inputWrapper">
+            <input name="distance_to_solar_noon" id="distance_to_solar_noon" required />
+            <label for="distance_to_solar_noon">Distance to Solar Noon</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="temperature" id="temperature" required />
+            <label for="temperature">Temperature</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="wind_direction" id="wind_direction" required />
+            <label for="wind_direction">Wind Direction</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="wind_speed" id="wind_speed" required />
+            <label for="wind_speed">Wind Speed</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="sky_cover" id="sky_cover" required />
+            <label for="sky_cover">Sky Cover</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="visibility" id="visibility" required />
+            <label for="visibility">Visibility</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="humidity" id="humidity" required />
+            <label for="humidity">Humidity</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="average_wind_speed_period" id="average_wind_speed_period" required />
+            <label for="average_wind_speed_period">Avg Wind Speed Period</label>
+          </div>
+          <div class="inputWrapper">
+            <input name="average_pressure_period" id="average_pressure_period" required />
+            <label for="average_pressure_period">Avg Pressure Period</label>
+          </div>
+          <button type="submit" class="btn submit-btn">Submit</button>
+        </form>
+
+        <p id="locationDisplay">Location: Not Fetched</p>
+        <span id="login"><a href="{% url 'Radiation_Model' %}">Go To Radiation Model</a></span>
+        <span id="login"><a href="/">Home</a></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function fetchWeatherData() {
+      fetch("{% url 'fetch_weather_data' %}")
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("temperature").value = data.Temperature;
+          document.getElementById("average_pressure_period").value = data.Pressure;
+          document.getElementById("humidity").value = data.Humidity;
+          document.getElementById("wind_direction").value = data.WindDirection_Degrees;
+          document.getElementById("wind_speed").value = data.Speed;
+          document.getElementById("locationDisplay").innerText = "Location: " + data.Location;
+        })
+        .catch(error => {
+          console.error("Error fetching weather data:", error);
+          document.getElementById("locationDisplay").innerText = "Location: Fetch Error";
+        });
+    }
+  </script>
+</body>
+</html>

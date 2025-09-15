@@ -1,0 +1,179 @@
+{% extends "users/base.html" %}
+{% load static %}
+
+{% block title %} Solar Data Predictions {% endblock title %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Data Predictions</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <!-- Font and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #8e85c0, #85b2c0);
+
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        section {
+            margin: 40px auto;
+            max-width: 1200px;
+            background: #ffffff;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 32px;
+            color: #333;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3e517a;
+            margin-bottom: 20px;
+        }
+        .tbl-header {
+            background-color: #3e517a;
+            color: #fff;
+            padding: 10px 0;
+            border-radius: 8px;
+        }
+        .tbl-header th {
+            padding: 12px;
+            font-weight: 500;
+            font-size: 14px;
+            text-align: left;
+            text-transform: uppercase;
+        }
+        .tbl-content {
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .tbl-content td {
+            padding: 12px;
+            font-size: 14px;
+            color: #333;
+            border-bottom: 1px solid #e6e6e6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            vertical-align: middle;
+        }
+        th, td {
+            text-align: left;
+            vertical-align: middle;
+        }
+        th:nth-child(1), td:nth-child(1) {
+            width: 15%;
+        }
+        th:nth-child(2), td:nth-child(2) {
+            width: 10%;
+        }
+        th:nth-child(3), td:nth-child(3) {
+            width: 10%;
+        }
+        th:nth-child(4), td:nth-child(4) {
+            width: 10%;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #3e517a;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+            th, td {
+                font-size: 12px;
+            }
+            .tbl-header th, .tbl-content td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h1>Solar Data Predictions</h1>
+
+        <div class="tbl-header">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <thead>
+                    <tr>
+                        <th>Distance to Solar Noon</th>
+                        <th>Temperature</th>
+                        <th>Wind Direction</th>
+                        <th>Wind Speed</th>
+                        <th>Sky Cover</th>
+                        <th>Visibility</th>
+                        <th>Humidity</th>
+                        <th>Avg Wind Speed Period</th>
+                        <th>Avg Pressure Period</th>
+                        <th>Power Generated</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+        <div class="tbl-content">
+            <table cellpadding="0" cellspacing="0" border="0">
+                <tbody>
+                    {% for prediction in predictions %}
+                    <tr>
+                        <td>{{ prediction.distance_to_solar_noon }}</td>
+                        <td>{{ prediction.temperature }}</td>
+                        <td>{{ prediction.wind_direction }}</td>
+                        <td>{{ prediction.wind_speed }}</td>
+                        <td>{{ prediction.sky_cover }}</td>
+                        <td>{{ prediction.visibility }}</td>
+                        <td>{{ prediction.humidity }}</td>
+                        <td>{{ prediction.average_wind_speed_period }}</td>
+                        <td>{{ prediction.average_pressure_period }}</td>
+                        <td>{{ prediction.power_generated }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Adjust table header padding based on scrollbar width
+        window.addEventListener("load", function() {
+            var scrollWidth = document.querySelector('.tbl-content').offsetWidth - document.querySelector('.tbl-content table').offsetWidth;
+            document.querySelector('.tbl-header').style.paddingRight = scrollWidth + 'px';
+        });
+    </script>
+
+</body>
+</html>
+{% endblock %}

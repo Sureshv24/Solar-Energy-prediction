@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Radiation Prediction</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #fce4ec);
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #1976d2;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .btn {
+      border-radius: 30px;
+      padding: 10px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease-in-out;
+      width: 100%;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .btn-info {
+      background-color: #0288d1;
+      border: none;
+      color: white;
+    }
+
+    .btn-info:hover {
+      background-color: #0277bd;
+    }
+
+    .submit-btn {
+      background-color: #43a047;
+      color: white;
+      border: none;
+    }
+
+    .submit-btn:hover {
+      background-color: #388e3c;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-link h5 {
+      margin-top: -10px;
+    }
+
+    .prediction-section {
+      margin-top: 40px;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .prediction-section h3 {
+      font-size: 24px;
+      color: #2e3a59;
+    }
+
+    .prediction-section img {
+      margin-top: 25px;
+      max-height: 400px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      object-fit: contain;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Radiation Prediction using Weather Data</h1>
+    <div style="text-align: center;">
+      <a href="/" class="btn btn-link"><h5 style="color: #1976d2;">HOME</h5></a>
+    </div>
+    <p>Fill the form manually or auto-fill using current weather</p>
+
+    <form id="survey-form" action="{% url 'Radiation_Model' %}" method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="Temperature">Temperature (°C)</label>
+        <input id="Temperature" name="Temperature" class="form-control" required placeholder="Enter Temperature">
+      </div>
+
+      <div class="form-group">
+        <label for="Pressure">Pressure (hPa)</label>
+        <input id="Pressure" name="Pressure" class="form-control" required placeholder="Enter Pressure">
+      </div>
+
+      <div class="form-group">
+        <label for="Humidity">Humidity (%)</label>
+        <input id="Humidity" name="Humidity" class="form-control" required placeholder="Enter Humidity">
+      </div>
+
+      <div class="form-group">
+        <label for="WindDirection_Degrees">Wind Direction (°)</label>
+        <input id="WindDirection_Degrees" name="WindDirection_Degrees" class="form-control" required placeholder="Enter Wind Direction">
+      </div>
+
+      <div class="form-group">
+        <label for="Speed">Wind Speed (km/h)</label>
+        <input id="Speed" name="Speed" class="form-control" required placeholder="Enter Wind Speed">
+      </div>
+
+      <button type="button" class="btn btn-info" onclick="fetchWeatherData()">Request Weather Data</button>
+
+      <button type="submit" class="btn submit-btn">Submit Prediction</button>
+    </form>
+
+    <!-- Prediction Output Section -->
+    {% if prediction_text %}
+    <div class="prediction-section">
+      <h3>{{ prediction_text }}</h3>
+      <img src="data:image/png;base64,{{ plot_base64 }}" alt="Radiation Prediction Graph">
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    function fetchWeatherData() {
+      fetch("{% url 'fetch_weather_data' %}")
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById("Temperature").value = data.Temperature;
+          document.getElementById("Pressure").value = data.Pressure;
+          document.getElementById("Humidity").value = data.Humidity;
+          document.getElementById("WindDirection_Degrees").value = data.WindDirection_Degrees;
+          document.getElementById("Speed").value = data.Speed;
+        })
+        .catch(error => {
+          console.error("Error fetching weather data:", error);
+          alert("Failed to fetch weather data.");
+        });
+    }
+  </script>
+</body>
+</html>

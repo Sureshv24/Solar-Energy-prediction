@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar Power Prediction</title>
+  <style>
+    :root {
+      --font: "Lato", sans-serif;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: linear-gradient(120deg, #e0f7fa, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #2e3a59;
+    }
+
+    .category {
+      font-size: 20px;
+      font-weight: 500;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .category span {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .graph {
+      width: 100%;
+      max-width: 1000px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      margin-bottom: 2rem;
+    }
+
+    .graph img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .nav-link {
+      font-size: 16px;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .nav-link a {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+
+    @media (max-width: 768px) {
+      .title {
+        font-size: 24px;
+      }
+
+      .category {
+        font-size: 18px;
+      }
+
+      .graph {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Prediction Output -->
+    <div class="title">{{ prediction_text }}</div>
+
+    <!-- Generation Category -->
+    <div class="category">
+      Generation Category:
+      <span style="color: {% if generation_category == 'Low' %}red{% elif generation_category == 'Medium' %}orange{% else %}green{% endif %};">
+        {{ generation_category }}
+      </span>
+    </div>
+
+    <!-- Prediction Graph -->
+    <div class="graph">
+      <img src="data:image/png;base64,{{ plot_base64 }}" alt="Solar Power Prediction Graph">
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="nav-link">
+      Go To
+      <a href="{% url 'Radiation_Model' %}">Radiation Model</a> |
+      <a href="{% url 'solar_Model' %}">Solar Model</a> |
+      <a href="/">Home</a>
+    </div>
+  </main>
+</body>
+</html>
